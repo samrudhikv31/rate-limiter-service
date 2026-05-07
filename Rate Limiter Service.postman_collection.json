@@ -1,0 +1,112 @@
+{
+  "info": {
+    "_postman_id": "c4744413-8469-4e4e-876a-0a0b4c430195",
+    "name": "Rate Limiter Service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "40410163"
+  },
+  "item": [
+    {
+      "name": "Client",
+      "item": [
+        {
+          "name": "New Request",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        }
+      ],
+      "description": "StartFragmentPOST /api/register  \n\"Register a new client. Returns apiKey and JWT token.\"EndFragment"
+    },
+    {
+      "name": "Rules",
+      "item": [
+        {
+          "name": "New Request",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        }
+      ],
+      "description": "StartFragment\"Create rate limit rule for an endpoint. Requires JWT.\"EndFragment",
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "",
+            "type": "string"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              "pm.test(\"Status is 200 or 429\", function() {\r",
+              "    pm.expect(pm.response.code)\r",
+              "      .to.be.oneOf([200, 429]);\r",
+              "});\r",
+              "pm.test(\"Has allowed field\", function() {\r",
+              "    var response = pm.response.json();\r",
+              "    pm.expect(response.allowed).to.be.a('boolean');\r",
+              "});\r",
+              "pm.test(\"Has remainingRequests\", function() {\r",
+              "    var response = pm.response.json();\r",
+              "    pm.expect(response.remainingRequests)\r",
+              "      .to.be.a('number');\r",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rate Limiter",
+      "item": [
+        {
+          "name": "New Request",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        }
+      ],
+      "description": "StartFragmentPOST /api/check  \n\"Check if user request is allowed. Requires JWT.\"EndFragment"
+    },
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "New Request",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        }
+      ],
+      "description": "StartFragmentGET /api/health  \n\"Health check endpoint.\"EndFragment"
+    }
+  ]
+}
