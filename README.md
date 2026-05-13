@@ -288,5 +288,6 @@ src/main/java/com/ratelimiter/
 ## Author
 
 **Samrudhi K V**
-md
+
+- LinkedIn:linkedin.com/in/samrudhi-k-v-17ba78266
 - GitHub: github.com/samrudhikv31
